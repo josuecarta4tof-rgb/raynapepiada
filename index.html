@@ -14,9 +14,13 @@
       --ink: #2c2240;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       width: 100%;
@@ -29,10 +33,19 @@
       overflow-x: hidden;
     }
 
-    body.unlocked {
+    body.unlocked,
+    body.unlocked #unlocked-view {
+      min-height: 100dvh;
       background:
-        linear-gradient(180deg, rgba(255, 246, 201, 0.82) 0%, rgba(230, 220, 255, 0.90) 55%, rgba(203, 184, 232, 0.92) 100%),
+        linear-gradient(180deg, rgba(255, 246, 201, 0.76) 0%, rgba(230, 220, 255, 0.88) 55%, rgba(203, 184, 232, 0.90) 100%),
         repeating-linear-gradient(90deg, var(--y1) 0 28px, var(--y2) 28px 56px);
+    }
+
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
     }
 
     #lock-screen {
@@ -41,7 +54,8 @@
       flex-direction: row;
     }
 
-    .lock-left, .lock-right {
+    .lock-left,
+    .lock-right {
       flex: 1 1 50%;
       display: flex;
       flex-direction: column;
@@ -51,13 +65,14 @@
     }
 
     .lock-right {
-      background: linear-gradient(180deg, rgba(230, 220, 255, 0.75) 0%, rgba(203, 184, 232, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(230, 220, 255, 0.72) 0%, rgba(203, 184, 232, 0.85) 100%);
+      overflow: hidden;
     }
 
     .scrap-card {
       background: rgba(255, 255, 255, 0.92);
       border-radius: 22px;
-      padding: 22px;
+      padding: 20px;
       max-width: 380px;
       width: 100%;
       text-align: center;
@@ -66,10 +81,11 @@
 
     .scrap-card img {
       width: 100%;
-      max-height: 240px;
+      max-height: 250px;
       object-fit: cover;
       border-radius: 14px;
       margin-bottom: 12px;
+      display: block;
     }
 
     .pin-dots {
@@ -83,7 +99,7 @@
       width: 44px;
       height: 50px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 2px solid rgba(157, 44, 70, 0.25);
       display: grid;
       place-items: center;
@@ -112,7 +128,9 @@
       cursor: pointer;
     }
 
-    .key:active { transform: translateY(2px); }
+    .key:active {
+      transform: translateY(2px);
+    }
 
     .pin-msg {
       min-height: 22px;
@@ -124,13 +142,18 @@
 
     #unlocked-view {
       display: none;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 28px 16px calc(48px + env(safe-area-inset-bottom));
+      padding: 28px 16px calc(52px + env(safe-area-inset-bottom));
     }
 
-    body.unlocked #lock-screen { display: none; }
-    body.unlocked #unlocked-view { display: block; }
+    body.unlocked #lock-screen {
+      display: none;
+    }
+
+    body.unlocked #unlocked-view {
+      display: block;
+    }
 
     .hero-box {
       background: rgba(255, 255, 255, 0.92);
@@ -143,15 +166,16 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
 
     .polaroid {
       background: #fff;
-      padding: 10px 10px 18px;
+      padding: 10px 10px 14px;
       border-radius: 14px;
       box-shadow: 0 8px 20px rgba(84, 58, 130, 0.12);
+      text-align: center;
     }
 
     .polaroid img {
@@ -160,6 +184,14 @@
       object-fit: cover;
       border-radius: 10px;
       display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--ink);
+      font-weight: 600;
     }
 
     @media (max-width: 768px) {
@@ -173,13 +205,18 @@
         padding: 16px 14px 10px;
       }
 
-      .scrap-card { padding: 14px; }
-      .scrap-card img { max-height: 165px; }
+      .scrap-card {
+        padding: 14px;
+      }
+
+      .scrap-card img {
+        max-height: 170px;
+      }
 
       .lock-right {
         flex: 1 0 auto;
         justify-content: flex-start;
-        padding: 12px 14px calc(36px + env(safe-area-inset-bottom));
+        padding: 12px 14px calc(38px + env(safe-area-inset-bottom));
       }
 
       .keypad {
@@ -193,23 +230,28 @@
         font-size: 1.2rem;
       }
 
-      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
     }
   </style>
 </head>
 <body>
+  <div id="confetti-layer"></div>
+
   <section id="lock-screen">
     <div class="lock-left">
       <div class="scrap-card">
-        <img src="foto1.jpg" alt="Portada para Raynabel" />
+        <img src="foto10.jpg" alt="Portada para Raynabel" />
         <h1 style="margin: 0 0 6px; font-size: 1.45rem;">Feliz Cumpleaños, Raynabel</h1>
         <p style="margin: 0; font-size: 0.95rem;">Ingresa el PIN para abrir tu sorpresa.</p>
       </div>
     </div>
 
     <div class="lock-right">
-      <div style="text-align:center;">
-        <div style="font-weight:700; letter-spacing:0.08em;">PIN DE ACCESO</div>
+      <div style="text-align: center;">
+        <div style="font-weight: 700; letter-spacing: 0.08em;">PIN DE ACCESO</div>
         <div class="pin-dots" id="pin-dots">
           <div class="pin-dot"></div>
           <div class="pin-dot"></div>
@@ -248,17 +290,33 @@
     const PIN_CORRECTO = "2103";
     let entrada = "";
 
+    const recuerdos = [
+      { src: "foto1.jpg", texto: "Ese beso inesperado que siempre me reinicia la sonrisa." },
+      { src: "foto2.jpg", texto: "Felicidad pura por una cajita y por tenerte cerca." },
+      { src: "foto3.jpg", texto: "De gala contigo, como si cada noche fuera estreno." },
+      { src: "foto4.jpg", texto: "Al sol, despeinados y riéndonos de cualquier cosa." },
+      { src: "foto5.jpg", texto: "En el agua, donde el tiempo se pasa volando." },
+      { src: "foto6.jpg", texto: "Luces neón y nuestro plan favorito: coincidir." },
+      { src: "foto7.jpg", texto: "Tarde dulce, malteadas y mil conversaciones." },
+      { src: "foto8.jpg", texto: "Tu lado más tierno abrazando ese peluche." },
+      { src: "foto9.jpg", texto: "Flores, chaqueta roja y una mirada que enamora." },
+      { src: "foto10.jpg", texto: "Celebrando tu vida hoy y en todos los cumpleaños que vienen." }
+    ];
+
     const dots = [...document.querySelectorAll(".pin-dot")];
     const msg = document.getElementById("pin-msg");
     const audio = document.getElementById("bg-audio");
     const gallery = document.getElementById("gallery");
 
-    for (let i = 1; i <= 10; i++) {
+    recuerdos.forEach((item, idx) => {
       const card = document.createElement("div");
       card.className = "polaroid";
-      card.innerHTML = `<img src="foto${i}.jpg" alt="Recuerdo ${i}" loading="lazy" />`;
+      card.innerHTML = `
+        <img src="${item.src}" alt="Recuerdo ${idx + 1}" loading="lazy" />
+        <p class="polaroid-caption">${item.texto}</p>
+      `;
       gallery.appendChild(card);
-    }
+    });
 
     function pintarDots() {
       dots.forEach((dot, idx) => {
